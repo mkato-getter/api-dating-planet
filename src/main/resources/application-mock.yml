@@ -1,0 +1,25 @@
+# モックモード設定（DBを使わない）
+spring:
+  application:
+    name: planet
+
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+
+# MyBatis設定
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.dating.planet.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+# サーバー設定
+server:
+  port: 8080

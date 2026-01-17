@@ -1,0 +1,31 @@
+# アプリケーション設定
+spring:
+  application:
+    name: planet
+
+  # デフォルトでモックモードを使用
+  profiles:
+    active: mock
+
+# MyBatis設定（全プロファイル共通）
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.dating.planet.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+# サーバー設定
+server:
+  port: 8080
+
+# 本番環境プロファイル（MySQL使用）
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: jdbc:mysql://planet-instance.c5ia62igallc.ap-northeast-1.rds.amazonaws.com:3307/planet
+    username: admin
+    password: 9o9awyD7o2OnPt0njUr7
+    driver-class-name: com.mysql.cj.jdbc.Driver

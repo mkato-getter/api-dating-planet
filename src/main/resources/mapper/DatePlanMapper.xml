@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dating.planet.mapper.DatePlanMapper">
+
+    <resultMap id="datePlanResultMap" type="com.dating.planet.entity.DatePlan">
+        <result column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="plan_date" property="planDate"/>
+        <result column="location" property="location"/>
+        <result column="time" property="time"/>
+        <result column="category" property="category"/>
+        <result column="image_url" property="imageUrl"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="user_id" property="userId"/>
+        <result column="likes" property="likes"/>
+        <result column="comments" property="comments"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="datePlanResultMap">
+        SELECT dp.id, dp.title, dp.description, dp.plan_date, dp.location,
+               dp.time, dp.category, dp.image_url, dp.created_at, dp.updated_at,
+               dp.user_id, dp.likes, dp.comments
+        FROM date_plans dp
+        ORDER BY dp.created_at DESC
+    </select>
+
+    <select id="findById" parameterType="long" resultMap="datePlanResultMap">
+        SELECT id, title, description, plan_date, location, time, category,
+               image_url, created_at, updated_at, user_id, likes, comments
+        FROM date_plans WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.dating.planet.entity.DatePlan">
+        INSERT INTO date_plans (title, description, plan_date, location, time, category,
+                               image_url, created_at, updated_at, user_id, likes, comments)
+        VALUES (#{title}, #{description}, #{planDate}, #{location}, #{time}, #{category},
+                #{imageUrl}, #{createdAt}, #{updatedAt}, #{userId}, #{likes}, #{comments})
+    </insert>
+
+    <update id="update" parameterType="com.dating.planet.entity.DatePlan">
+        UPDATE date_plans SET
+                              title = #{title},
+                              description = #{description},
+                              plan_date = #{planDate},
+                              location = #{location},
+                              time = #{time},
+                              category = #{category},
+                              image_url = #{imageUrl},
+                              updated_at = #{updatedAt},
+                              likes = #{likes},
+                              comments = #{comments}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="long">
+        DELETE FROM date_plans WHERE id = #{id}
+    </delete>
+
+</mapper>
